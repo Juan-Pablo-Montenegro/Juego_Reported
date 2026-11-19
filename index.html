@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reported · The Northglass Files</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="bg"><div class="bgl"></div><div class="bgl"></div><div class="vignette"></div><canvas id="dust"></canvas></div>
+
+<!-- TÍTULO -->
+<section id="title" class="screen">
+  <div class="title-wrap">
+    <div class="kicker">The Northglass Files</div>
+    <h1 class="logo"><span class="q">“</span>REPORTED<span class="q">”</span></h1>
+    <p class="tagline">Nobody lies to a reporter. They just say things. <em>You</em> report them.</p>
+    <div class="title-menu" id="titleMenu"></div>
+    <div class="credit">Clases 32 · 33 · 34 — Music: “Vibing Over Venus” &amp; “Covert Affair” by Kevin MacLeod (CC BY 4.0)</div>
+  </div>
+</section>
+
+<!-- CAPÍTULOS -->
+<section id="chapters" class="screen">
+  <div class="panel chapters-panel">
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">The Northglass Files</div>
+        <h2>Case files</h2>
+      </div>
+      <button class="btn small ghost" data-go="title">◂ Main menu</button>
+    </div>
+    <div id="chapterList"></div>
+  </div>
+</section>
+
+<!-- JUEGO -->
+<section id="stage" class="screen">
+  <header id="hud">
+    <div class="hud-logo">“REPORTED”</div>
+    <div class="hud-loc"><span id="hudAct"></span><span id="hudPlace"></span></div>
+    <div class="hud-progress"><div id="hudBar"></div></div>
+    <div class="hud-stars" id="hudStars">★ 0</div>
+    <button class="icon" id="btnPrevStep" title="Paso o diálogo anterior (←)">◂</button>
+    <button class="icon" id="btnNotebook" title="Reporter's notebook (N)">✎ Notebook</button>
+    <button class="icon" id="btnSound" title="Sound &amp; Music">♪</button>
+    <button class="icon" id="btnHome" title="Main menu">⌂ Main menu</button>
+    <button class="icon" id="btnMenu" title="Menu (Esc)">☰</button>
+  </header>
+
+  <div id="loccard"><b></b><span></span></div>
+
+  <main id="case">
+    <section id="witness">
+      <div class="portrait"><img id="wImg" alt=""></div>
+      <div class="w-name" id="wName"></div>
+      <div class="w-role" id="wRole"></div>
+      <div class="w-to" id="wTo"></div>
+    </section>
+
+    <section id="evidence">
+      <div class="ev-top"><span id="kindBadge" class="badge"></span><span id="ctx" class="ctx"></span></div>
+      <div id="quote" class="quote"></div>
+      <div id="sigStrip" class="sig-strip"></div>
+      <div class="ev-bottom">
+        <button class="btn small ghost" id="btnScan">◎ Mostrar pistas</button>
+        <span class="ev-tip" id="evTip"></span>
+      </div>
+    </section>
+
+    <aside id="shiftmap">
+      <div class="map-head">
+        <h3>Shift map</h3>
+        <span class="map-count" id="mapCount"></span>
+      </div>
+      <ul id="mapList"></ul>
+      <div class="map-legend" id="mapLegend"></div>
+    </aside>
+  </main>
+
+  <footer id="console">
+    <div id="feedback"></div>
+    <div id="heads"></div>
+    <div class="typeline" id="typeline">
+      <span id="headChip" class="head-chip"></span>
+      <input id="answer" autocomplete="off" spellcheck="false" placeholder="type the reported version…">
+      <button class="btn primary" id="btnFile">File report ⏎</button>
+    </div>
+  </footer>
+
+  <!-- Resultado -->
+  <div id="result" class="overlay-card">
+    <div class="res-top">
+      <div class="stamp">Filed</div>
+      <div class="res-stars" id="resStars"></div>
+    </div>
+    <div class="res-quote-box">
+      <div class="res-quote-lbl">Reported statement</div>
+      <div class="res-sentence" id="resSentence"></div>
+    </div>
+    <div class="res-note" id="resNote"></div>
+    <div class="res-line" id="resLine"></div>
+    <div class="res-foot">
+      <button class="btn primary" id="btnNext">Next ▸</button>
+    </div>
+  </div>
+
+  <!-- Narración -->
+  <div id="narr">
+    <div class="narr-portrait"><img id="nImg" alt=""></div>
+    <div class="narr-body">
+      <div class="narr-name" id="nName"></div>
+      <div class="narr-text" id="nText"></div>
+      <div class="narr-es" id="nEs"></div>
+    </div>
+    <div class="narr-ctrl">
+      <button class="btn small ghost" id="btnEs" title="Mostrar traducción">ES</button>
+      <div class="narr-nav">
+        <button class="btn small ghost" id="btnNarrPrev" title="Diálogo anterior (←)">◂</button>
+        <button class="btn small ghost" id="btnNarrNext" title="Siguiente diálogo (→)">▸</button>
+      </div>
+      <span class="narr-next">← / → o clic</span>
+    </div>
+  </div>
+</section>
+
+<!-- Superposiciones -->
+<div id="discover" class="modal"><div class="disc-card" id="discCard"></div></div>
+<div id="notebook" class="modal"><div class="panel nb-panel" id="nbPanel"></div></div>
+<div id="deduce" class="modal"><div class="panel ded-panel" id="dedPanel"></div></div>
+<div id="actcard" class="modal"><div class="act-inner" id="actInner"></div></div>
+<div id="summary" class="modal"><div class="panel sum-panel" id="sumPanel"></div></div>
+<div id="menu" class="modal"><div class="panel menu-panel" id="menuPanel"></div></div>
+<section id="front" class="screen"><div class="paper" id="paper"></div></section>
+
+<script src="js/engine.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/content.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
